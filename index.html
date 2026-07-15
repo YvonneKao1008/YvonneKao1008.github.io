@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f36357" />
+    <meta name="description" content="8/12 前的 28 天減重與運動追蹤計畫" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon.svg" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>28天輕盈計畫</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">7/16 — 8/12</p>
+        <div class="hero-row">
+          <div>
+            <h1>28天輕盈計畫</h1>
+            <p class="subtitle">穩穩變輕，也好好照顧自己。</p>
+          </div>
+          <button id="installButton" class="icon-button" hidden aria-label="安裝應用程式">＋</button>
+        </div>
+        <div class="progress-card">
+          <div class="progress-copy"><span id="dayLabel">第 1 天</span><strong id="todayFocus">先完成一件小事</strong></div>
+          <div class="progress-track"><i id="progressBar"></i></div>
+          <span id="progressText">0 / 28 天</span>
+        </div>
+      </header>
+
+      <nav class="tabs" aria-label="主要內容">
+        <button class="tab active" data-view="today">今天</button>
+        <button class="tab" data-view="plan">28天計畫</button>
+        <button class="tab" data-view="record">紀錄</button>
+      </nav>
+
+      <section id="today" class="view active" aria-label="今日計畫">
+        <article class="card date-card"><div><p class="card-kicker">TODAY</p><h2 id="displayDate"></h2></div><span id="activityBadge" class="badge"></span></article>
+        <article class="card">
+          <div class="section-heading"><div><p class="card-kicker">早餐</p><h2 id="breakfastTitle">奇亞籽＋蛋白質</h2></div><button class="text-button" id="breakfastToggle">換一套</button></div>
+          <p id="breakfastText" class="meal-text"></p>
+          <p class="hint">奇亞籽 1 大匙，請先浸泡 10–15 分鐘；黑咖啡維持無糖。</p>
+        </article>
+        <article class="card two-col">
+          <div><p class="card-kicker">午餐</p><p>半盤菜＋一掌心蛋白質＋半碗飯</p></div>
+          <div><p class="card-kicker">晚餐</p><p>半盤以上蔬菜＋蛋白質＋半拳頭澱粉</p></div>
+        </article>
+        <article class="card">
+          <div class="section-heading"><div><p class="card-kicker">今日運動</p><h2 id="workoutTitle"></h2></div><span id="workoutMinutes" class="minutes"></span></div>
+          <p id="workoutText" class="workout-text"></p>
+        </article>
+        <article class="card checklist-card"><p class="card-kicker">每日打卡</p><div id="dailyChecks" class="checks"></div></article>
+      </section>
+
+      <section id="plan" class="view" aria-label="28天計畫">
+        <div class="plan-intro"><h2>每天完成，就很棒</h2><p>點一下日期，可設為今天查看細節。</p></div>
+        <div id="planGrid" class="plan-grid"></div>
+      </section>
+
+      <section id="record" class="view" aria-label="體重紀錄">
+        <article class="card target-card"><p class="card-kicker">目標</p><div class="target-numbers"><strong>54.8</strong><span>→</span><strong>51.8–52.8 <small>kg</small></strong></div><p>理想是每週約下降 0.5–0.9 kg；請以精神、睡眠與腰圍一起評估。</p></article>
+        <form id="weightForm" class="card weight-form">
+          <label>記錄體重（kg）<input id="weightInput" inputmode="decimal" type="number" step="0.1" min="35" max="150" placeholder="例如 54.6" required /></label>
+          <label>日期<input id="weightDate" type="date" required /></label>
+          <button class="primary-button" type="submit">儲存紀錄</button>
+        </form>
+        <article class="card"><div class="section-heading"><div><p class="card-kicker">變化</p><h2 id="weightSummary">尚未紀錄</h2></div><button id="clearRecords" class="text-button danger">清除</button></div><div id="weightList" class="weight-list"></div></article>
+        <article class="note"><strong>提醒</strong><p>不建議極端斷食、脫水或使用瀉藥。若有懷孕、慢性病、用藥或飲食疾患史，請先與醫療專業人員討論。</p></article>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>

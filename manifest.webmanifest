@@ -1,0 +1,10 @@
+{
+  "name": "28天輕盈計畫",
+  "short_name": "輕盈計畫",
+  "description": "8/12 前的 28 天減重與運動追蹤計畫",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffdf9",
+  "theme_color": "#f36357",
+  "icons": [{ "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
